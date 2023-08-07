@@ -18,3 +18,9 @@ Now let's talk about the size of the terrain chunk, the size of each terrain chu
 `So in above image if the distance between two vertices in LOD0 is 4, the distance between vertices in LOD1 is 8! But for now the width of two LOD is same`
 
 
+**Congratulation the first part is done I hope everything is clear up to this point**
+
+## Divide the terrain to a grid of chunks  
+Now that we know how terrain chunks work let's divide the terrain and create our terrain from these chunks! We create a imaginary grid and then we put terrain chunk inside that imaginary grid 
+
+![terrain_grid](https://github.com/mohsenph69/Godot-MTerrain-plugin/assets/52196206/13252eda-1899-487e-b7bc-7d188d88af2c)
