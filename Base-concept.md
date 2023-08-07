@@ -6,7 +6,7 @@ The base of the Terrain is made of Terrain chunks, the bellow image is an exampl
 ![terrain_chunks](https://github.com/mohsenph69/Godot-MTerrain-plugin/assets/52196206/f59a1ffa-9237-4314-a608-7ef01fc8e372)
 
 The left chunk is the chunk with higher resolution which is used in area closer to the camera, the right chunk is the chunk that is used in area further away from player, and the middle chunk is the chink that connect two LOD so there will be no gap in Terrain, Please look at the image above and process how this chunk system works. also for connecting LOD in other direction like top, bottom ... we should remove the correct vertices. At the end you should not worried about the connecting two LOD because the plugin do all the work automatically.
-## categorize terrain chunk
+### categorize terrain chunk
 We divide the terrain to these pieces, and now let us categorize terrain chunk, There are two important factor that determine what kind of chunk we have.
 * the vertex amount of the chunk
 * the size of the chunk
@@ -24,3 +24,11 @@ Now let's talk about the size of the terrain chunk, the size of each terrain chu
 Now that we know how terrain chunks work let's divide the terrain and create our terrain from these chunks! We create a imaginary grid and then we put terrain chunk inside that imaginary grid 
 
 ![terrain_grid](https://github.com/mohsenph69/Godot-MTerrain-plugin/assets/52196206/13252eda-1899-487e-b7bc-7d188d88af2c)
+
+Now depend on how much faraway from camera is the grid cell we set the correct LOD.
+
+### categorize grid
+So there are some factor in our grid that determine the structure of our grid, I will write them down here:
+* **grid cell width size**: is the width of each cell in the grid in meter, This is really important, and you can change that too, if you worked with TileMap in Godot, This is same as tile-size
+* **Min horizontal scale**: So we put the terrain chunk inside each cell of our grid, But the closest chunk to the camera, how much vertex in each direction it has, it has 1 vertex for each meter or 2, 4, 8, ...!
+* **Max horizontal scale**: So you know as we go further away from the camera the terrain chunk LOD will decrease, but what is the maximum vertex per meter should have the lowest resolution terrain chunk 16, 32, 64, ...! But one important thing to consider is that Max horizontal scale can not be bigger than the size of the grid cell width size, because in that case we can not fit the terrain chunk inside grid. 
