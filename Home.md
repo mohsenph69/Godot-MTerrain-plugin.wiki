@@ -1,1 +1,1 @@
-Welcome to the Godot-MTerrain-plugin wiki!
+Making a open world game and handling large scale is the question of creating a balance between CPU cores and GPU. This plugin is not easy and does not work out of the box like others, you need a little practice to learn how it works and what is the correct setting for your terrain.
