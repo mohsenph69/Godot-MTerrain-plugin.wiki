@@ -1,0 +1,20 @@
+# Base concept
+So we start from simple concept and as we go further we add more and more.
+
+
+The base of the Terrain is made of Terrain chunks, the bellow image is an example of 3 Terrain chunk
+![terrain_chunks](https://github.com/mohsenph69/Godot-MTerrain-plugin/assets/52196206/f59a1ffa-9237-4314-a608-7ef01fc8e372)
+
+The left chunk is the chunk with higher resolution which is used in area closer to the camera, the right chunk is the chunk that is used in area further away from player, and the middle chunk is the chink that connect two LOD so there will be no gap in Terrain, Please look at the image above and process how this chunk system works. also for connecting LOD in other direction like top, bottom ... we should remove the correct vertices. At the end you should not worried about the connecting two LOD because the plugin do all the work automatically.
+## categorize terrain chunk
+We divide the terrain to these pieces, and now let us categorize terrain chunk, There are two important factor that determine what kind of chunk we have.
+* the vertex amount of the chunk
+* the size of the chunk
+
+For example in the above image we have 5 vertices and 4 edges in each direction for LOD0 (I mean width and height)! and please note always the number of **vertices** is one more than the number of **edges**! The total number of vertices in LOD0 is **25** and the total number of the vertices in LOD1 is **9**, So you can see the vertex count between two LOD is changing exponentially, So consider this that LOD setting in terrain can affect a lot your **performance**.
+
+Now let's talk about the size of the terrain chunk, the size of each terrain chunk can be anything, For example in above image the distance between two vertices can be 0.25, 0.5, 1, 2, 4, 8, ..., But consider one important thing the this distance is always in multiplication of number two, and also the width of the terrain chunk is like this, 8, 16, 32, 64, 128, ...! So you can see the width of the chunk is also in power of two. **Please take a look at terrain chunk and if it is necessary take a paper and draw some terrain chunk so you understand this concept well**
+ 
+`So in above image if the distance between two vertices in LOD0 is 4, the distance between vertices in LOD1 is 8! But for now the width of two LOD is same`
+
+
