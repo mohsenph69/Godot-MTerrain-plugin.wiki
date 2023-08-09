@@ -68,5 +68,24 @@ Before I tell you my solution for this take a look at the image bellow and compa
 
 Can you see that?! The terrain chunk which are further away from camera don't need to be small be be culled! So we should find a way to make those chunks further away from camera bigger, But we should also keep the first two basic concept of our terrain!
 
+## Merge Terrain chunks
+My Idea for making the terrain chunk was to merge the terrain chunk further away from camera, When I successfully apllied this method I made a video on youtube which you can watch that with this link:
 
+https://www.youtube.com/watch?v=Z8wHAa4RvxE
+
+So look at the image bellow. This is our terrain shown in a different way, the number 4 represent **LOD 4 **and number 3 represent the **LOD 3**
+
+![Grid_lod](https://github.com/mohsenph69/Godot-MTerrain-plugin/assets/52196206/4613e373-72c5-4928-a181-a9a8386eb6c9)
+
+So we can merge some of the LOD also with keeping the two first base concept of our terrain, I colored the part which we can merge!
+
+![colored_merged](https://github.com/mohsenph69/Godot-MTerrain-plugin/assets/52196206/0e42b78b-0a20-4200-8826-aa213aaece6f)
+
+I really recommend to watch the video which I put the link of that above, But the final result of merge is this:
+
+![merge_result](https://github.com/mohsenph69/Godot-MTerrain-plugin/assets/52196206/572f3a44-17fb-4379-b73d-d4ed8de42bce)
+
+Finishing the merge algorithm for me was one of the biggest step which I made, I achieve this with a lot of try and error! in image above each number represent the level of detail, You can see part of the terrain which are closer to camera has much smaller terrain chunk size and as we go further the size of the terrain chunk will increase. This reduce a lot the amount of the terrain chunks!
+
+**But this optimization is not enough!!!!!!!**
 
