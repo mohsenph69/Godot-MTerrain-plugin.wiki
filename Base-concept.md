@@ -51,4 +51,22 @@ So the terrain above is good for small scale but it has a problem for big scale 
 
 First let me as this question, **Why we divide terrain to chunks?**
 
+We did that for two reason:
+* First we are able to make different level of detail on terrain, so the number of the vertices will decrease further away from camera
+* Second we do that so the area which are not visible on camera will be culled and not shown, Godot has a automatic culling system which remove the meshes which are not in camera frustum, so GPU will not draw them, You can see this concept in image bellow
+
+![camera_frustum_s](https://github.com/mohsenph69/Godot-MTerrain-plugin/assets/52196206/9a49c06a-69b5-4fbd-bcbc-91e0087fcf13)
+
+In image above the part which are in green is shown and the part in red are the part which is culled and not shown!
+
+### Problem with large scale terrain
+The main problem of this method with large scale terrain is the number of the terrain chunks, imagine terrain chunk width is **32 meter** and we want to create a **16km by 16km** terrain we need more than **262,144 terrain chunk** to make this terrain. Our CPU can not handle to cull and process this amount of terrain chunk, and we need to find a solution to this problem!
+
+Before I tell you my solution for this take a look at the image bellow and compare that to previous image
+
+![cam_f](https://github.com/mohsenph69/Godot-MTerrain-plugin/assets/52196206/aff0ba52-e9df-491e-8a05-faf48df91fb4)
+
+Can you see that?! The terrain chunk which are further away from camera don't need to be small be be culled! So we should find a way to make those chunks further away from camera bigger, But we should also keep the first two basic concept of our terrain!
+
+
 
