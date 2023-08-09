@@ -6,7 +6,7 @@ The base of the Terrain is made of Terrain chunks, the bellow image is an exampl
 ![terrain_chunks](https://github.com/mohsenph69/Godot-MTerrain-plugin/assets/52196206/f59a1ffa-9237-4314-a608-7ef01fc8e372)
 
 The left chunk is the chunk with higher resolution which is used in area closer to the camera, the right chunk is the chunk that is used in area further away from player, and the middle chunk is the chink that connect two LOD so there will be no gap in Terrain, Please look at the image above and process how this chunk system works. also for connecting LOD in other direction like top, bottom ... we should remove the correct vertices. At the end you should not worried about the connecting two LOD because the plugin do all the work automatically.
-### categorize terrain chunk
+### terrain chunk features
 We divide the terrain to these pieces, and now let us categorize terrain chunk, There are two important factor that determine what kind of chunk we have.
 * the vertex amount of the chunk
 * the size of the chunk
@@ -27,8 +27,28 @@ Now that we know how terrain chunks work let's divide the terrain and create our
 
 Now depend on how much faraway from camera is the grid cell we set the correct LOD.
 
-### categorize grid
+### Grid features
 So there are some factor in our grid that determine the structure of our grid, I will write them down here:
-* **grid cell width size**: is the width of each cell in the grid in meter, This is really important, and you can change that too, if you worked with TileMap in Godot, This is same as tile-size
+* **grid cell width**: is the width of each cell in the grid in meter, This is really important, and you can change that too, if you worked with TileMap in Godot, This is same as tile-size
 * **Min horizontal scale**: So we put the terrain chunk inside each cell of our grid, But the closest chunk to the camera, how much vertex in each direction it has, it has 1 vertex for each meter or 2, 4, 8, ...!
-* **Max horizontal scale**: So you know as we go further away from the camera the terrain chunk LOD will decrease, but what is the maximum vertex per meter should have the lowest resolution terrain chunk 16, 32, 64, ...! `But one important thing to consider is that Max horizontal scale can not be bigger than the size of the grid cell width size, because in that case we can not fit the terrain chunk inside grid. `
+* **Max horizontal scale**: So you know as we go further away from the camera the terrain chunk LOD will decrease, but what is the maximum vertex per meter should have the lowest resolution terrain chunk 16, 32, 64, ...! `But one important thing to consider is that Max horizontal scale can not be bigger than the size of the grid cell width, because in that case we can not fit the terrain chunk inside grid. `
+
+## The result of two base concept above
+So by applying only the two concept above you can create a simple terrain. Also this terrain can have **different grid cell width** also you can adjust **different level of detail** into that terrain by a little programming. And that was the first step I made for creating the terrain and after that I just add more and more optimization to terrain.
+
+This is the first video which I made and I apply these two concept to create a terrain and on that time I just made that with **GDScript**
+
+https://www.youtube.com/watch?v=9olfCkPs1WU
+
+And You can made a terrain like image bellow with these two concept
+
+![03](https://github.com/mohsenph69/Godot-MTerrain-plugin/assets/52196206/b84d30ba-d552-484a-83bc-f3adf2e83d06)
+
+**So now we create a simple terrain with two concept of grid and terrain chunk, These two thing are really simple concept but try to understand them well**
+
+## Optimization
+So the terrain above is good for small scale but it has a problem for big scale terrain which I will tell you later.
+
+First let me as this question, **Why we divide terrain to chunks?**
+
+
