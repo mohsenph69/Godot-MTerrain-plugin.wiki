@@ -89,3 +89,23 @@ Finishing the merge algorithm for me was one of the biggest step which I made, I
 
 **But this optimization is not enough!!!!!!!**
 
+## Divide Terrain to regions
+For now we solve the problem with the culling system and the number of the chunks, But for real terrain we need to apply a **height-map** texture to it, and move the vertices, of our terrain base on that **height-map** texture.
+
+For small scale we don't have problem, but if the scale of the terrain get bigger and bigger that Height-map texture become huge, and at some point it will occupy a large amount of our GPU memory! And for Open-world games which we need a lot of asset with texture, this can cause GPU memory problem for us!
+
+**So what we can do about this?**
+
+Up to this point you know the terrain which are further away from camera have less number of vertices, So if they have less number of the vertices why we don't put a lower resolution height-map texture to them!!!!
+
+**Think twice about the sentence above and try to process that in you mind**
+
+Maybe there are many way to accomplish this but I choose this way. I divide the terrain into different regions, Each region has a different material with different height-map texture!
+
+![terrain_regions](https://github.com/mohsenph69/Godot-MTerrain-plugin/assets/52196206/7757568a-c9aa-4b5e-b61c-9aae47317d83)
+
+**After that I reduce the number of pixels for region further away from camera!!!**
+
+`But Please note you can not simply reduce the number of height-map texture pixels by resizing that image, This is a terrain and between each region at edges we should have the same pixel, otherwise there will be a gap in terrain, So a special algorithm needed to resize height-map Texture`
+
+because we divide 
