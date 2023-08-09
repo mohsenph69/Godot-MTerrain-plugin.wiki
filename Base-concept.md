@@ -108,4 +108,16 @@ Maybe there are many way to accomplish this but I choose this way. I divide the 
 
 `But Please note you can not simply reduce the number of height-map texture pixels by resizing that image, This is a terrain and between each region at edges we should have the same pixel, otherwise there will be a gap in terrain, So a special algorithm needed to resize height-map Texture`
 
-because we divide 
+We apply the same thing to normals texture and any other optional texture which is huge and can take a lot of space on GPU like splat-map
+
+`Normals also usually can be created in Shader, But in this case as we divide the terrain we can not calculate normals in shader because in edge of the region we can not calculate normals, But that is not a bad thing, because we reduce a lot of GPU computation`
+
+**So what we did in this part is this**: We put the huge images like **height-map** and **normals** in RAM memory, and as we stream these texture to GPU memory, depend on what resolution we need at that moment! (I can say we sacrifice the RAM memory for sake of GPU memory)
+
+### The result was amazing
+After applying this I got a amazing result, in a 16km by 16km terrain, the amount of the GPU memory usage for **height-map** and **normals **change between **4MB** up to **60MB**, But that depend on how you set your LOD setting if the terrain further away have higher density of vertices they will have higher heightmap resolution!
+
+You can see the result in this video: https://www.youtube.com/watch?v=ZUXAuhoPV5k
+
+## The effect of dividing terrain to regions on merging algorithm
+As we use different materiel for each region we can not merge terrain chunk bigger than the region size, or in another word we can not have a chunk which part of it is in one region and part of it is in another region. The terrain plugin automatically prevent to merge between regions but this is a good thing to know about.
