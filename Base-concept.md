@@ -121,3 +121,6 @@ You can see the result in this video: https://www.youtube.com/watch?v=ZUXAuhoPV5
 
 ## The effect of dividing terrain to regions on merging algorithm
 As we use different materiel for each region we can not merge terrain chunk bigger than the region size, or in another word we can not have a chunk which part of it is in one region and part of it is in another region. The terrain plugin automatically prevent to merge between regions but this is a good thing to know about.
+
+
+**Very Good you finish the first part, Try to understand this part very good before going further, To understand them well try to watch those video link in this page**
