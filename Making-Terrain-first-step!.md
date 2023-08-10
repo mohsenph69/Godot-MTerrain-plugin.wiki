@@ -78,3 +78,18 @@ Let's talk about only LOD0 in image above, if the width is **32 meter**, it has 
 **Just count how many edges it has in x_axis and divide that to 32**, But that particular terrain chunk in x axis has 4 edges and 5 vertex, So the number of the vertex always is one more.
 
 **This things is really easy if you understand them but at first sometimes can be a little bit confusing, but at last it is easy**
+***
+Ok now let's continue with the last setting
+
+![081_setting](https://github.com/mohsenph69/Godot-MTerrain-plugin/assets/52196206/b127afdb-c1b5-4ebd-99e0-1926a95961c8)
+
+So as you change the **min_size** or **max_size** the setting above will adjust itself, So what all of these means.
+
+We do not generate all possible chunks size with all possible LOD, because for example there is no possible way that we want to merge all chunk with LOD0 to a chunk with size of 1024 meter, the entire point of this system is that LOD0 should be smaller and as we go further terrain chunk size will increase. But if you active terrain chunk size 1024 with LOD0, if terrain find a chance to merge all LOD0 to that it will do that.
+
+So by this setting you give the chance to terrain chunks with some LOD to merge to a terrain chunk with a bigger size chunk.
+
+**All LOD for the min_size chunk is active always and you can not change only for this size**
+
+## Finally
+This terrain system is not too much complicated, but you require to learn some basic concept to know how to work with this. And all of these setting is not a bad thing it means you have more control over your terrain
