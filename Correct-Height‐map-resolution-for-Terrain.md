@@ -61,5 +61,8 @@ Height = **((512/1) + 1)** = **513 pixel**
 
 One thing to note is that we store a little bit more information as we divide our terrain, because each region has shared pixels in edges, but that is not too much compare to entire terrain
 
+## Finally
+So I hope you understand this stuff, if these stuff confuse you take a paper with a pen and draw by yourself and calculate by yourself everything, also I explained some stuff in this video which can help you to understand better:
 
+https://www.youtube.com/watch?v=PcAkWClET4U&t=105s
 
