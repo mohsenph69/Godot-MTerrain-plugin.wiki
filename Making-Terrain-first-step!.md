@@ -58,10 +58,10 @@ So this part determine the main terrain setting for you, before deciding what ki
 So as you change **min_h_scale** or **max_h_scale** the lod distance setting will also adjust itself to new setting. before explain about it let me tell you what does it mean.
 
 In above setting for **min_h_scale** , **max_h_scale** Terrain LOD are like this:
-* **LOD0**: Is 4 vertex for each meter
-* **LOD1**: Is 8 vertex for each meter
-* **LOD2**: Is 16 vertex for each meter
-* **LOD3**: Is 32 vertex for each meter
+* **LOD0**: Is one vertex for 4 meter
+* **LOD1**: Is one vertex for 8 meter
+* **LOD2**: Is one vertex for 16 meter
+* **LOD3**: Is one vertex for 32 meter
 
 So The Lod distance setting number are in grid unit, which 1 means 32 meter and 2 means 64 meter (In this case) and LOD distance means this:
 * **M_LOD_0 = 2**: Every chunk with distance less than 2 grid unit from camera(64 meter in this case) should have **LOD0**
@@ -73,6 +73,8 @@ And now let me **clear again** what does each vertex per meter means, Look at th
 
 ![terrain chunks](https://user-images.githubusercontent.com/52196206/258916685-f59a1ffa-9237-4314-a608-7ef01fc8e372.png) 
 
-Let's talk about only LOD0 in image above, if the width is **32 meter**, it has **8 vertex** for each meter, **Just count how many edges it has in x_axis for example and devide that to 32**, But one important thing is in x axis it has 4 edges and 5 vertex, So the number of the vertex always is one more
+Let's talk about only LOD0 in image above, if the width is **32 meter**, it has **one vertex** for each **8 meter**
+
+**Just count how many edges it has in x_axis and divide that to 32**, But that particular terrain chunk in x axis has 4 edges and 5 vertex, So the number of the vertex always is one more.
 
 **This things is really easy if you understand them but at first sometimes can be a little bit confusing, but at last it is easy**
