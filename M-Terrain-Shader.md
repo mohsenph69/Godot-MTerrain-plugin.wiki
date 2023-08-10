@@ -58,6 +58,8 @@ And for other texture like **sand, rock, green ground** and so on ... you should
 
 `world_pos` will give you the 3D position of that pixel in the world as you can see in code above I divide that to 10 `world_pos /= 10.0;` to scale that a little but you are free to scale that as you want.
 
+Normally you sample with `world_pos.xz` which sample in xz plane, but you can also sample from other plane like `world_pos.xy` or `world_pos.zy` if you want to put some texture on hard slope, I suggest to learn about **Triplanar mapping**
+
 If you never write shader for terrain I suggest to learn something about splat-map, non tiling texture and so on to be able to start creating shader
 
 ### Current ShaderMaterial Problem
