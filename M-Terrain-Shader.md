@@ -32,3 +32,36 @@ Every uniform which has **mterrain_** prefix considered as terrain texture, you 
 
 `Currently at the time I am writing this documentation you can only import splat-map, But I will add the functionality to create and paint splat-map in future`
 
+## So how put some texture on Terrain?
+
+So in `start.gdshader` to important thing has been calculated.
+```glsl
+varying vec2 world_pos;
+varying vec2 region_uv;
+
+void vertex(){
+	world_pos = (NODE_POSITION_WORLD + VERTEX).xz;
+	region_uv = (world_pos - region_world_position.xz)/region_size;
+	region_uv = region_uv*region_a + region_b;
+	VERTEX.y = texture(mterrain_heightmap, region_uv).r;
+	world_pos.y = VERTEX.y;
+	vec3 n = texture(mterrain_normals, region_uv).rgb;
+	n = fma(n,vec3(2.0),vec3(-1.0));
+	NORMAL = n;
+	//Scale world uv for terrain texture
+	world_pos /= 10.0;
+}
+```
+Everything texture which is related to terrain and has `mterrain_` prefix should be sampled with `region_uv`
+
+And for other texture like **sand, rock, green ground** and so on ... you should use `world_pos`
+
+`world_pos` will give you the 3D position of that pixel in the world as you can see in code above I divide that to 10 `world_pos /= 10.0;` to scale that a little but you are free to scale that as you want.
+
+If you never write shader for terrain I suggest to learn something about splat-map, non tiling texture and so on to be able to start creating shader
+
+### Current ShaderMaterial Problem
+For now as the material duplicated for each region if you change some uniform in shadermaterial it will not affect the terrain, you need to restart the terrain yo be able to see that. I suggest for now you create and prepare your ShaderMaterial on a small test terrain and then apply that to your big terrain in M **Terrain plugin**, `But for future I will solve this problem`
+
+## Finally
+In this plugin a shader code is not prepare for you that works out of the box, in other terrain plugin they added some shader code for texture tiling effect, But here you should write that by yourself, The reason for this is that there are many different shader type for terrain and even sometimes you don't need a non tiling shader, sometimes if your terrain contain grass, rock, ... you don't need those non-tiling shader, So I think the best is to give you the choice to how you want to handle your terrain.
