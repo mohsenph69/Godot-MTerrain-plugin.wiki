@@ -69,7 +69,7 @@ So The Lod distance setting number are in grid unit, which 1 means 32 meter and 
 * **M_LOD_2 = 4**: Every chunk with distance less than 4 grid unit from camera(128 meter in this case) should have **LOD2**
 * **M_LOD_3**: Every chunk beyond 4 grid unit from camera(128 meter in this case) should have **LOD3**
 
-And now let me **clear again** what does each vertex per meter means, Look at the image bellow:
+And now let me **clear again** what does vertex per means, Look at the image bellow:
 
 ![terrain chunks](https://user-images.githubusercontent.com/52196206/258916685-f59a1ffa-9237-4314-a608-7ef01fc8e372.png) 
 
