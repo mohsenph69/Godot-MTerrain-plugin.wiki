@@ -41,3 +41,23 @@ But now we want to divide this, and the question is that that pixel which is cut
 After we set all the region with shared pixels we should do a small correction to UV so it will be shown good, You can see that in the image bellow
 
 ![img_region](https://github.com/mohsenph69/Godot-MTerrain-plugin/assets/52196206/a70afaad-7f8a-4c26-a629-ea2c5ee6ea47)
+
+## Formula
+So if your Horizontal scale is **one vertex for each meter** and you have a terrain with the size of **1024 meter by 1024 meter**, What is the correct height-map resolution for entire terrain, and if we want to divide the terrain to **4 regions** what is the correct resolution for each region and what is the width of the each region in meter.
+
+Ok as we have one vertex for each meter our pixel width is
+
+Width = **((1024/1) + 1)** = **1025 pixel**
+Height = **((1024/1) + 1)** = **1025 pixel**
+
+So this will be the height-map resolution if we don't divide that.
+
+Now we want to divide that to 4 regions each region will be **512 meter by 512 meter**, so the pixel size for each region will be:
+
+Width = **((512/1) + 1)** = **513 pixel**
+Height = **((512/1) + 1)** = **513 pixel**
+
+One thing to note is that we store a little bit more information as we divide our terrain, because each region has shared pixels in edges, but that is not too much compare to entire terrain
+
+
+
