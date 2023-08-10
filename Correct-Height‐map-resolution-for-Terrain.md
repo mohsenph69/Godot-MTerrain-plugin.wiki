@@ -48,6 +48,7 @@ So if your Horizontal scale is **one vertex for each meter** and you have a terr
 Ok as we have one vertex for each meter our pixel width is
 
 Width = **((1024/1) + 1)** = **1025 pixel**
+
 Height = **((1024/1) + 1)** = **1025 pixel**
 
 So this will be the height-map resolution if we don't divide that.
@@ -55,6 +56,7 @@ So this will be the height-map resolution if we don't divide that.
 Now we want to divide that to 4 regions each region will be **512 meter by 512 meter**, so the pixel size for each region will be:
 
 Width = **((512/1) + 1)** = **513 pixel**
+
 Height = **((512/1) + 1)** = **513 pixel**
 
 One thing to note is that we store a little bit more information as we divide our terrain, because each region has shared pixels in edges, but that is not too much compare to entire terrain
