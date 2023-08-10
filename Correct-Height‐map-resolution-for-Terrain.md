@@ -1,0 +1,43 @@
+Up to this point what we have discussed was about the Terrain mesh. Also if you create your Terrain with M-Terrain plugin it will automatically set the correct height-map resolution for you, But knowing how much is the Height-map resolution is good to understand how terrain system works.
+
+Also if you want to import your height-map from another software these information are necessary.
+
+## The main rule for height-map resolution
+There is only one rule, and if you understand that you are good to go
+
+1. For each vertex on height-map pixel **Not one more not one less**
+
+We don't want to provide more pixels than vertex because this way we waste space for pixels, also we don't want to provide more vertex than pixels, in that case vertex exist and GPU should process that but it will not give a good terrain quality
+
+Each Pixel in height-map should move one vertex in Terrain up or down, depend on its value.
+
+**So let's apply this rule to our terrain**
+
+In the image bellow you can see a terrain chunk and as you can see we have a chunk with 5\*5 vertex and we provided a height-map with the same dimension.
+
+
+![one_chunk](https://github.com/mohsenph69/Godot-MTerrain-plugin/assets/52196206/7e789422-b52f-409a-9c24-99c5d11ce131)
+
+So from this we understand one important thing, height-map resolution (width or height) is always **2^n + 1**
+
+## So what happen when we divide terrain to regions
+
+![regions](https://user-images.githubusercontent.com/52196206/259558167-7757568a-c9aa-4b5e-b61c-9aae47317d83.png)
+
+Well dividing height-map is not like slicing an image. There is special rule for that, M Terrain will do that automatically But I think it is better you know about this
+
+Well imagine that we want to divide the terrain bellow to 4 smaller terrain or in another word 4 different region
+
+![divide terrain to region](https://github.com/mohsenph69/Godot-MTerrain-plugin/assets/52196206/65c903d5-da75-4452-918a-a346ade0d0ee)
+
+I highlight the position that terrain should be divided, as you can see the edge of each region cut a pixel in half, and that is really correct, because vertices in edges should be in the same height, and as they are on the same pixel the will have same height.
+
+But now we want to divide this, and the question is that that pixel which is cut in half on which region should go?
+
+**The answer is both region**, this pixel should exist in both region, so as the same pixel exist on both side all vertices will have the same height and there will be no gap in Terrain.
+
+**So one row of pixels in edge of the region is the shared pixel**
+
+After we set all the region with shared pixels we should do a small correction to UV so it will be shown good, You can see that in the image bellow
+
+![img_region](https://github.com/mohsenph69/Godot-MTerrain-plugin/assets/52196206/a70afaad-7f8a-4c26-a629-ea2c5ee6ea47)
