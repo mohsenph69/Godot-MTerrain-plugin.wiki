@@ -11,9 +11,9 @@ We divide the terrain to these pieces, and now let us categorize terrain chunk, 
 * the vertex amount of the chunk
 * the size of the chunk
 
-For example in the above image we have 5 vertices and 4 edges in each direction for LOD0 (I mean width and height)! and please note always the number of **vertices** is one more than the number of **edges**! The total number of vertices in LOD0 is **25** and the total number of the vertices in LOD1 is **9**, So you can see the vertex count between two LOD is changing exponentially, So consider this that LOD setting in terrain can affect a lot your **performance**.
+For example in the above image we have **5 vertices** and **4 edges** in each direction for LOD0 (I mean width and height)! and please note always the number of **vertices** is one more than the number of **edges**! The total number of vertices in LOD0 is **25** and the total number of the vertices in LOD1 is **9**, So you can see the vertex count between two LOD is changing exponentially, So consider this that LOD setting in terrain can affect a lot your **performance**.
 
-Now let's talk about the size of the terrain chunk, the size of each terrain chunk can be anything, For example in above image the distance between two vertices can be 0.25, 0.5, 1, 2, 4, 8, ..., But consider one important thing the this distance is always in multiplication of number two, and also the width of the terrain chunk is like this, 8, 16, 32, 64, 128, ...! So you can see the width of the chunk is also in power of two. **Please take a look at terrain chunk and if it is necessary take a paper and draw some terrain chunk so you understand this concept well**
+Now let's talk about the size of the terrain chunk, the size of each terrain chunk can be any number in power of two, For example in above image the distance between two vertices can be 0.25, 0.5, 1, 2, 4, 8, ..., The this distance is always in multiplication of number two, and also the width of the terrain chunk is like this, 8, 16, 32, 64, 128, ...! So The width of the chunk is also in power of two. **Please take a look at terrain chunk and if it is necessary take a paper and draw some terrain chunk so you understand this concept well**
  
 `So in above image if the distance between two vertices in LOD0 is 4, the distance between vertices in LOD1 is 8! But for now the width of two LOD is same`
 
@@ -25,11 +25,11 @@ Now that we know how terrain chunks work let's divide the terrain and create our
 
 ![terrain_grid](https://github.com/mohsenph69/Godot-MTerrain-plugin/assets/52196206/13252eda-1899-487e-b7bc-7d188d88af2c)
 
-Now depend on how much faraway from camera is the grid cell we set the correct LOD.
+Now depend on how much faraway from camera is the grid cell we set the correct terrain chunk LOD to that.
 
 ### Grid features
 So there are some factor in our grid that determine the structure of our grid, I will write them down here:
-* **grid cell width**: is the width of each cell in the grid in meter, This is really important, and you can change that too, if you worked with TileMap in Godot, This is same as tile-size
+* **grid cell width**: is the width of each cell in the grid in meter, This will determine the grid unit, and you can change that too, if you worked with TileMap in Godot, This is same as tile-size
 * **Min horizontal scale**: So we put the terrain chunk inside each cell of our grid, But the closest chunk to the camera, how much vertex in each direction it has, it has 1 vertex for each meter or 2, 4, 8, ...!
 * **Max horizontal scale**: So you know as we go further away from the camera the terrain chunk LOD will decrease, but what is the maximum vertex per meter should have the lowest resolution terrain chunk 16, 32, 64, ...! `But one important thing to consider is that Max horizontal scale can not be bigger than the size of the grid cell width, because in that case we can not fit the terrain chunk inside grid. `
 
@@ -49,7 +49,7 @@ And You can made a terrain like image bellow with these two concept
 ## Optimization
 So the terrain above is good for small scale but it has a problem for big scale terrain which I will tell you later.
 
-First let me as this question, **Why we divide terrain to chunks?**
+First let me ask this question, **Why we divide terrain to chunks?**
 
 We did that for two reason:
 * First we are able to make different level of detail on terrain, so the number of the vertices will decrease further away from camera
@@ -60,7 +60,7 @@ We did that for two reason:
 In image above the part which are in green is shown and the part in red are the part which is culled and not shown!
 
 ### Problem with large scale terrain
-The main problem of this method with large scale terrain is the number of the terrain chunks, imagine terrain chunk width is **32 meter** and we want to create a **16km by 16km** terrain we need more than **262,144 terrain chunk** to make this terrain. Our CPU can not handle to cull and process this amount of terrain chunk, and we need to find a solution to this problem!
+The main problem of this method with large scale terrain is the number of the terrain chunks, imagine terrain chunk width is **32 meter** and we want to create a **16km by 16km** terrain we need **262,144 terrain chunk** to make this terrain. Our CPU can not handle to cull and process this amount of terrain chunk, and we need to find a solution to this problem!
 
 Before I tell you my solution for this take a look at the image bellow and compare that to previous image
 
@@ -97,8 +97,6 @@ For small scale we don't have problem, but if the scale of the terrain get bigge
 **So what we can do about this?**
 
 Up to this point you know the terrain which are further away from camera have less number of vertices, So if they have less number of the vertices why we don't put a lower resolution height-map texture to them!!!!
-
-**Think twice about the sentence above and try to process that in you mind**
 
 Maybe there are many way to accomplish this but I choose this way. I divide the terrain into different regions, Each region has a different material with different height-map texture!
 
