@@ -7,3 +7,4 @@ Please read these, and try to understand these concept, before using this plugin
 3. [Correct Height‐map resolution for Terrain](https://github.com/mohsenph69/Godot-MTerrain-plugin/wiki/Correct-Height%E2%80%90map-resolution-for-Terrain)
 4. [Importing Terrain](https://github.com/mohsenph69/Godot-MTerrain-plugin/wiki/Importing-Terrain)
 5. [M Terrain Shader](https://github.com/mohsenph69/Godot-MTerrain-plugin/wiki/M-Terrain-Shader)
+6. [Balance setting](https://github.com/mohsenph69/Godot-MTerrain-plugin/wiki/Balance-setting)
