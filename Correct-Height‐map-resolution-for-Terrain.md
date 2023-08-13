@@ -5,7 +5,7 @@ Also if you want to import your height-map from another software these informati
 ## The main rule for height-map resolution
 There is only one rule, and if you understand that you are good to go
 
-1. For each vertex on height-map pixel **Not one more not one less**
+1. For each vertex one height-map pixel **Not one more not one less**
 
 We don't want to provide more pixels than vertex because this way we waste space for pixels, also we don't want to provide more vertex than pixels, in that case vertex exist and GPU should process that but it will not give a good terrain quality
 
