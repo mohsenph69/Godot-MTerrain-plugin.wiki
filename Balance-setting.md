@@ -22,6 +22,6 @@ LOD Distance setting is really important, because this is the main factor which 
 
 ![M Terrain Merging](https://user-images.githubusercontent.com/52196206/259548185-572f3a44-17fb-4379-b73d-d4ed8de42bce.png)
 
-Look at image above! One thing that I understad that perform good is that the last LOD distance should not be far from player some beyond that terrain chunk can get merged easily, For example in above terrain the size of the terrain is 256 by 256 (in Grid unit) and the last LOD finish at 32 (Grid unit) so everything beyond that can get merged easily!
+Look at image above! One thing that I understad that perform good is that the last LOD distance should not be far from player, So beyond that terrain chunk can get merged easily, For example in above terrain the size of the terrain is 256 by 256 (in Grid unit) and the last LOD finish at 32 (Grid unit) so everything beyond that can get merged easily!
 
 **But at last I should say you should practice and find which is best for you**
