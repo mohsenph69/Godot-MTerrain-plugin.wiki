@@ -36,7 +36,7 @@ func _init():
 ```
 this code inherit from Octree! Here @tool is enabled because we want that this works also in editor! also we use enable_as_octmesh_updater() to activate this as MOctmesh updater! please note only one Octree can update MOctMesh!
 
-**MoctMesh is a new Node which can works as MeshInstance3D but it use Octree behind the scene to handle LOD level! it great quantity this is much faster than MeshInstance3D, just don't use that for meshes which don't need a LOD level like player mesh and player weapon! also don't use that for things which need to be added and removed a lot in your scene like bullet mesh**
+**MoctMesh is a new Node which can works as MeshInstance3D but it use Octree behind the scene to handle LOD level! In great quantity this is much faster than MeshInstance3D also use less memory, just don't use that for meshes which don't need a LOD level like player mesh and player weapon! also don't use that for things which need to be added and removed a lot in your scene like bullet mesh**
 
 You can also activate #debug_draw to see the octree structure!
 
