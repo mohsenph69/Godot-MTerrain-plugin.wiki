@@ -11,5 +11,8 @@ Please read these, and try to understand these concept, before using this plugin
 5. [M Terrain Shader](https://github.com/mohsenph69/Godot-MTerrain-plugin/wiki/M-Terrain-Shader)
 6. [Balance setting](https://github.com/mohsenph69/Godot-MTerrain-plugin/wiki/Balance-setting)
 
+## Tutorials
+* [Quick Start Guide](https://github.com/mohsenph69/Godot-MTerrain-plugin/wiki/Quick-Start-Guide)
+
 ## OCTREE
 0. [Octree 101](https://github.com/mohsenph69/Godot-MTerrain-plugin/wiki/Octree-system-101)
