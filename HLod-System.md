@@ -18,7 +18,7 @@ E.g. if you have a house scene made of many objects such as walls and roof and f
 
 We call this single object a Joined Mesh: A single mesh that replaces many objects at higher LODs
 
-### Scenes, Assets, Collections
+### Scenes and Assets
 In our system, first you make "assets", and then you use those assets to build "scenes" (aka HLODs). 
 
 **Mesh Assets** can consist of meshes, simple collision shapes (cubes, spheres, cylinders, capsules), and 1 complex collision shape (convex or concave). In the scene tree they are represented by an `MAssetMesh` node.
@@ -29,24 +29,9 @@ In our system, first you make "assets", and then you use those assets to build "
 
 **Decal Assets** allows you to add decals to your HLOD. Decals are saved as an `MDecal` resource for reuse. In the scene tree they are represented by a `MDecalNode`
 
-### Scenes and HLOD Baker
-A scene is assembled inside of a HLOD Baker packed scene (aka baker node). To create a baker node, click the + button in the asset browser, and select "Baker".
+Scenes are assembled inside "Bakers", which are then "baked" into HLOD resources. A baker is a packed scene with a HLod_Baker node as the root. These are saved in a specific folder and must have unique names. 
 
-**Step 1 : Assembly**:
-
-You can add Assets from the asset browser, as well as lights and extra collision shapes. 
-
-In the inspector for the baker node you can create and edit the "joined mesh" associated with this scene. 
-
-In the inspector For each object you can set the "Cutoff LOD" which controls the LOD at which an object should stop existing. 
-
-You can assign assets to "Variation Layers". 
-
-**Step 2: Bake to HLOD**:
-
-"Baking" the scene will pack it into a single light-weight HLOD asset. At runtime, instead of loading the baker scene with many nodes, you will now use a single MHlodScene node which handles all loading/unloading of assets
-
-### Asset Browser
+# Asset Browser
 The "Assets" button in the Godot editor bottom panel opens a tool for exploring and managing your assets. Here you can import your assets, use our robust search and filter and sort tools to explore your imported assets, and place assets into your scene. 
 
 The top left section of the asset browser is you filter, sort, and group tools.
@@ -93,6 +78,16 @@ Asset can be sorted by name or date modified
 
 Assets can be filtered by name
 
+### Placing Assets
+If you double click an asset in the asset browser, it will add that asset to your scene as a child of the selected node.
+
+Alternatively, you can press the "place" button to enter asset placement mode. This will allow you to place, rotate, and scale the asset with a preview in the 3D viewport. By default only location is enabled, but you can enable snapping, rotation, and scale in the top middle menu of the asset browser.
+
+The X, Y, Z buttons in the top middle menu of the asset browser allow you to offset the object by 1x it's bounding box, and the O button will reset this offset. These only work when in asset placement mode
+
+The Replace Selected Asset button will swap the currently selected node from you scene tree with the currently selected asset from the asset browser, keeping it position, rotation and scale. 
+
+
 # Creating Mesh Assets
 A Mesh Asset contains meshes, collisions, materials, and physics settings. These should be made in a 3d modelling software such as Blender. 
 
@@ -121,15 +116,25 @@ In this way you can make many different houses that use one mesh, but different 
 
 When creating your assets in a 3D modelling software such as Blender, you need to add a suffix `_set_#` (replace # with the number of material sets) to the name of a material. Then when you import your asset, you will be able to assign a different material for each "set"
 
-### Placing Assets
-If you double click an asset in the asset browser, it will add that asset to your scene as a child of the selected node.
+ 
+# Creating Scenes #
+A scene is assembled inside of a HLOD Baker packed scene (aka baker node). To create a baker node, click the + button in the asset browser, and select "Baker".
 
-Alternatively, you can press the "place" button to enter asset placement mode. This will allow you to place, rotate, and scale the asset with a preview in the 3D viewport. By default only location is enabled, but you can enable snapping, rotation, and scale in the top middle menu of the asset browser.
+**Step 1 : Assembly**:
 
-The X, Y, Z buttons in the top middle menu of the asset browser allow you to offset the object by 1x it's bounding box, and the O button will reset this offset. These only work when in asset placement mode
+You can add Assets from the asset browser, as well as lights and extra collision shapes. 
 
-The Replace Selected Asset button will swap the currently selected node from you scene tree with the currently selected asset from the asset browser, keeping it position, rotation and scale. 
+In the inspector for the baker node you can create and edit the "joined mesh" associated with this scene. 
 
-### Advanced Blender Integration
+In the inspector For each object you can set the "Cutoff LOD" which controls the LOD at which an object should stop existing. 
+
+You can assign assets to "Variation Layers". 
+
+**Step 2: Bake to HLOD**:
+
+"Baking" the scene will pack it into a single light-weight HLOD asset. At runtime, instead of loading the baker scene with many nodes, you will now use a single MHlodScene node which handles all loading/unloading of assets
+
+
+# Advanced Blender Integration
 Our MTerrain_Tools addon for Blender (in development) allows you to edit baker scenes in Blender by using Blender's asset library feature. You can load a baker TSCN, make changes, and export those changes straight to the tscn. 
 
