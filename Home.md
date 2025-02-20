@@ -1,6 +1,9 @@
-Making a open world game and handling large scale is the question of creating a balance between **CPU cores** and **GPU**. This plugin is not easy and does not work out of the box like others, you need a little practice to learn how it works and what is the correct setting for your terrain.
+# MTerrain
+MTerrain is an addon for making large worlds in Godot. It features a terrain system, an octree based LOD system, and a HLOD system. 
 
-**Please note:** Terrain does not create itself automatically you should check `create` so terrain will be create in editor, also you should call `create_grid()` function in `ready` function so terrain will be create in game! And please note depend on how large is the data that should load for your terrain, this process can take a while!
+Making an open world game and handling large scale spaces create the constant challenge of balancing **RAM**, **CPU** and **GPU** usage. MTerrain gives you the tools to do that.
+
+This plugin is not easy and does not work out of the box like others. You will need to understand the concepts, and it takes a little practice optimize your settings well.
 
 Please read these, and try to understand these concept, before using this plugin.
 ## TERRAIN
