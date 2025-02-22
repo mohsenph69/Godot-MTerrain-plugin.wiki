@@ -1,15 +1,16 @@
 # Creating Scenes #
 A scene is assembled inside of a HLOD Baker packed scene (aka baker node). To create a baker node, click the + button in the asset browser, and select "Baker".
 
-**Step 1 : Assembly**:
+### Step 1 : Assembly:
 
-You can add Assets from the asset browser, as well as lights and extra collision shapes. 
+You can add Assets from the [asset browser](https://github.com/mohsenph69/Godot-MTerrain-plugin/wiki/Asset-Browser), as well as lights (normal godot light nodes) and extra collision shapes (CollisionShape3d node with a box, sphere, capsule or cylinder shape). 
 
 In the inspector For each object you can set the "Cutoff LOD" which controls the LOD at which an object should stop existing. 
 
 You can assign assets to "Variation Layers". 
 
-**Step 2: Joined Mesh**:
+### Step 2: Joined Mesh:
+
 There are multiple ways to work with joined mesh for your baker scene. Select a baker node and:
 
 a) Click the create joined mesh button in the inspector. This will open a window where you can choose which mesh assets from the scene should be included in the joined mesh. When you click "make joined mesh", the joined mesh will be saved as an MMesh asset. 
@@ -22,7 +23,7 @@ d) Click the "blender" button to open the joined mesh in Blender for editing. Th
 
 e) Click the locate joined mesh button (search icon) to show the joined mesh glb file in the filesystem.
 
-**Step 3: Bake to HLOD**:
+### Step 3: Bake to HLOD:
 
 "Baking" the scene will pack it into a single light-weight HLOD asset. At runtime, instead of loading the baker scene with many nodes, you will now use a single MHlodScene node which handles all loading/unloading of assets
 
