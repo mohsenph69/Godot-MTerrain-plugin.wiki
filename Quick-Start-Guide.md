@@ -6,6 +6,8 @@ This page is possible thanks to the significant contributions of [rossunger](htt
 3. Set a path to the Data Folder. This should be an empty folder where MTerrain will save all the terrain data. 
 4. Set terrain_material to an MTerrainMaterial. As you set a new material with new shader, a basic shader for Terrain will be created! 
 5. Choose **region_size** and **min_size**. These are the most important settings, **min_size** define the grid units, and you cannot change later. To make good choices it is helpful to understand what regions and chunks are. you can also read [this](https://github.com/mohsenph69/Godot-MTerrain-plugin/wiki/Base-concept) page for more information!
+6. Call create_grid() on your MTerrain node to activate the terrain
+
 
 **min_size** defines the smallest possible grid unit in meters. Basically terrain divided into smaller pieces! this define the smallest piece for terrain! this cause some of the pieces of Terrain will be culled and not shown!
 
